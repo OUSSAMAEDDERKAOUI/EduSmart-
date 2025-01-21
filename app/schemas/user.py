@@ -1,7 +1,7 @@
 from pydantic import BaseModel, EmailStr,Field
 from enum import Enum
 from datetime import datetime
-from typing import Optional
+from typing import Optional,List
 
 class UserRole(str, Enum):
     user = "user"
@@ -30,12 +30,19 @@ class UserUpdate(BaseModel):
     is_active: Optional[bool] = None
     role: Optional[UserRole] = None
 
+class ArticleOut(BaseModel):
+    id: int
+    title: str
+    action: str
+    created_at: Optional[datetime]
 
+    class Config:
+        orm_mode = True
 
 class UserOut(UserBase):
     id: int
     created_at: datetime
-
+    articles: List[ArticleOut] = []  
     class Config:
         from_attributes = True  
 

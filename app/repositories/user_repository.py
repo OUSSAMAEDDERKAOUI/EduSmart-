@@ -36,3 +36,7 @@ class UserRepository:
     def delete(db: Session, user: User) -> None:
         db.delete(user)
         db.commit()
+
+    # def get_user_articles(user_id:int,db:Session):
+    #         user=db.query(User).where(user.id==user_id).all()
+    #         return user

@@ -38,3 +38,5 @@ class Article(Base):
         back_populates="article",
         cascade="all, delete-orphan"
     )
+    actions = relationship("ArticleAction", back_populates="article", cascade="all, delete-orphan")
+

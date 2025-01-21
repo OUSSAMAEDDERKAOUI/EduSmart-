@@ -19,16 +19,16 @@ class TranslationService:
 
     def translate(self, text: str, target_lang: str) -> str:
         prompt = f"""
-Traduire fidèlement le texte suivant vers la langue : {target_lang}
+                        Traduire fidèlement le texte suivant vers la langue : {target_lang}
 
-Texte :
-{text}
+                        Texte :
+                        {text}
 
-Règles :
-- Respect du sens
-- Pas de résumé
-- Langage naturel
-"""
+                        Règles :
+                        - Respect du sens
+                        - Pas de résumé
+                        - Langage naturel
+                  """
 
         response = self.model.generate_content(prompt)
         return response.text.strip()

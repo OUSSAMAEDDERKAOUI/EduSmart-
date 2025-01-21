@@ -9,7 +9,7 @@ class SummarizationService:
     def summarize(
         self,
         text: str,
-        level: str = "short"  # short | medium
+        level: str = "short"  
     ) -> str:
         length_instruction = {
             "short": "Résumé très court (5–6 phrases)",
@@ -17,17 +17,17 @@ class SummarizationService:
         }.get(level, "Résumé court")
 
         prompt = f"""
-Tu es un assistant pédagogique.
-{length_instruction}
-
-Texte source :
-{text}
-
-Règles :
-- Langue : français
-- Clair, factuel
-- Pas de markdown
-"""
+                    Tu es un assistant pédagogique.
+                    {length_instruction}
+                    
+                    Texte source :
+                    {text}
+                    
+                    Règles :
+                    - Langue : français
+                    - Clair, factuel
+                    - Pas de markdown
+                  """
 
         response = self.client.chat.completions.create(
             model="llama-3.1-8b-instant",

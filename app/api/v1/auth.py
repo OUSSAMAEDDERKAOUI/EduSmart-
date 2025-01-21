@@ -37,7 +37,16 @@ def login(user_in: UserLogin, db: Session = Depends(get_db)):
         )
 
     token = create_access_token({"sub": user.id})
+    # return {
+    #     "access_token": token,
+    #     "token_type": "bearer",
+    # }
     return {
-        "access_token": token,
-        "token_type": "bearer",
+    "access_token": token,
+    "token_type": "bearer",
+    "user_id": user.id,       
+    "username": user.username ,
+    "role":user.role,
+    "articles":user.articles
     }
+
