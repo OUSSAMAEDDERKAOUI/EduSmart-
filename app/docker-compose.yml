@@ -1,0 +1,51 @@
+services:
+  # Service Base de Données (PostgreSQL)
+  db:
+    image: postgres:15-alpine
+    container_name: edusmart_db
+    restart: always
+    environment:
+      - POSTGRES_USER=edusmart_user
+      - POSTGRES_PASSWORD=edusmart_password
+      - POSTGRES_DB=edusmart_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U edusmart_user -d edusmart_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+  adminer:
+    image: adminer
+    container_name: edusmart_adminer
+    restart: always
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+
+
+  # Service Backend (FastAPI)
+  backend:
+    build: .
+    container_name: edusmart_api
+    restart: always
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      # Surcharge de la connexion DB pour utiliser le nom du service docker "db"
+      - DATABASE_URL=postgresql://edusmart_user:edusmart_password@db:5432/edusmart_db
+    # Commande avec --reload pour le développement
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+volumes:
+  postgres_data:
