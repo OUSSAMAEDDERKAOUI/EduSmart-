@@ -1,1 +1,22 @@
-# QuizAttempt model placeholder (QCM results)
+from sqlalchemy import Column, Integer, ForeignKey, DateTime, JSON
+from sqlalchemy.orm import relationship
+from sqlalchemy.sql import func
+from database import Base
+
+class QuizAttempt(Base):
+    __tablename__ = "quiz_attempts"
+
+    id = Column(Integer, primary_key=True, index=True)
+    score = Column(Integer, nullable=False)
+    max_score = Column(Integer, default=10)
+    
+    
+    details = Column(JSON, nullable=True)
+    
+    submitted_at = Column(DateTime(timezone=True), server_default=func.now())
+
+    user_id = Column(Integer, ForeignKey("users.id"))
+    article_id = Column(Integer, ForeignKey("articles.id"))
+
+    user = relationship("User", back_populates="quiz_attempts")
+    article = relationship("Article", back_populates="quiz_attempts")

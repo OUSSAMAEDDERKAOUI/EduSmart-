@@ -1,1 +1,46 @@
-# Pydantic schemas for user I/O
+from pydantic import BaseModel, EmailStr
+from enum import Enum
+from datetime import datetime
+from typing import Optional
+
+class UserRole(str, Enum):
+    user = "user"
+    admin = "admin"
+
+
+class UserBase(BaseModel):
+    username: str
+    email: EmailStr
+    role: UserRole = UserRole.user
+    is_active: bool = True
+
+
+class UserCreate(UserBase):
+    password: str
+
+class UserUpdate(BaseModel):
+    username: Optional[str] = None
+    email: Optional[EmailStr] = None
+    is_active: Optional[bool] = None
+    role: Optional[UserRole] = None
+
+
+
+class UserOut(UserBase):
+    id: int
+    created_at: datetime
+
+    class Config:
+        from_attributes = True  
+
+
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+
+
+class TokenPayload(BaseModel):
+    sub: int          
+    role: UserRole
+
