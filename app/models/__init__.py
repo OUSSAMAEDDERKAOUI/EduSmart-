@@ -1,3 +1,3 @@
-from app.models.Article import Article
-from app.models.Quiz_attempt import Quiz_attempt
-from app.models.User import  User
+from models.Article import Article
+from models.Quiz_attempt import QuizAttempt
+from models.User import  User

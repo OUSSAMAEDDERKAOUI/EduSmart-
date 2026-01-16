@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr,Field
 from enum import Enum
 from datetime import datetime
 from typing import Optional
@@ -15,8 +15,14 @@ class UserBase(BaseModel):
     is_active: bool = True
 
 
-class UserCreate(UserBase):
-    password: str
+class UserCreate(BaseModel):
+    username: str
+    email: EmailStr
+    password: str = Field(..., max_length=100)  
+
+class UserLogin(BaseModel):
+    email: EmailStr
+    password: str = Field(..., max_length=100)
 
 class UserUpdate(BaseModel):
     username: Optional[str] = None

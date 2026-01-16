@@ -1,10 +1,20 @@
 from fastapi import FastAPI
-from app.core.config import settings
-from app.database import Base, engine
-from app.api.health import router as health_router
 
-Base.metadata.create_all(bind=engine)
+from core.config import settings
+from database import Base, engine
+from api.health import router as health_router
+from api.v1.auth import router as auth_router
+import models.User
+import models.Article
+import models.Quiz_attempt
 
 app = FastAPI(title=settings.PROJECT_NAME)
 
+
+@app.on_event("startup")
+def on_startup():
+    Base.metadata.create_all(bind=engine)
+
+
 app.include_router(health_router)
+app.include_router(auth_router)
