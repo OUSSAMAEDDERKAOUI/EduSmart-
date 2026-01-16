@@ -7,6 +7,7 @@ from api.v1.auth import router as auth_router
 import models.User
 import models.Article
 import models.Quiz_attempt
+from api.v1.article import router as articles_router
 
 app = FastAPI(title=settings.PROJECT_NAME)
 
@@ -18,3 +19,4 @@ def on_startup():
 
 app.include_router(health_router)
 app.include_router(auth_router)
+app.include_router(articles_router)
