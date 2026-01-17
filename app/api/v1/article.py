@@ -6,6 +6,8 @@ from schemas.article import ArticleCreate, ArticleOut
 from models.Article import Article, SourceType
 from repositories.article_repository import ArticleRepository
 from services.wikipedia_service import WikipediaService
+from services.summarization_service import SummarizationService
+
 
 router = APIRouter(
     prefix="/articles",
@@ -42,3 +44,25 @@ def create_article(
     )
 
     return article_repo.create(db, article)
+
+
+@router.post("/{article_id}/summary")
+def generate_summary(
+    article_id: int,
+    level: str = "short",
+    db: Session = Depends(get_db)
+):
+    article = article_repo.get_by_id(db, article_id)
+    if not article:
+        raise HTTPException(status_code=404, detail="Article introuvable")
+
+    summarizer = SummarizationService()
+    summary = summarizer.summarize(article.summary_content, level)
+
+    article.summary_content = summary
+    article_repo.update(db, article)
+
+    return {
+        "article_id": article.id,
+        "summary": summary
+    }
