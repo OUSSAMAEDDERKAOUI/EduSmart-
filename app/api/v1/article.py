@@ -7,6 +7,8 @@ from models.Article import Article, SourceType
 from repositories.article_repository import ArticleRepository
 from services.wikipedia_service import WikipediaService
 from services.summarization_service import SummarizationService
+from services.translation_service import TranslationService
+
 
 
 router = APIRouter(
@@ -65,4 +67,26 @@ def generate_summary(
     return {
         "article_id": article.id,
         "summary": summary
+    }
+
+
+@router.post("/{article_id}/translate")
+def translate_article(
+    article_id: int,
+    target_lang: str,
+    db: Session = Depends(get_db)
+):
+    article = article_repo.get_by_id(db, article_id)
+    if not article:
+        raise HTTPException(status_code=404, detail="Article introuvable")
+
+    text_to_translate = article.summary_content or article.content
+
+    translator = TranslationService()
+    translated_text = translator.translate(text_to_translate, target_lang)
+
+    return {
+        "article_id": article.id,
+        "language": target_lang,
+        "translation": translated_text
     }
