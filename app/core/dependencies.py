@@ -4,8 +4,12 @@ from sqlalchemy.orm import Session
 
 from database import get_db
 from core.jwt import decode_access_token
-from repositories.user_repository import get_by_id
+# from repositories.user_repository import get_by_id
+from  repositories.article_repository import ArticleRepository
+from  repositories.quiz_repository import QuizAttemptRepository
 
+from services.llm_service import LlmService
+from services.quiz_service import AdaptiveQuizService
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
 
 
@@ -31,3 +35,21 @@ def admin_required(current_user=Depends(get_current_user)):
     if current_user.role != "admin":
         raise HTTPException(status_code=403, detail="Admin only")
     return current_user
+
+
+def get_llm_service():
+    return LlmService()
+
+
+def get_article_repository():
+    return ArticleRepository()
+
+def get_quiz_repository():
+    return QuizAttemptRepository()
+
+def get_adaptive_quiz_service(
+    gemini:LlmService=Depends(get_llm_service),
+    article_repository:ArticleRepository=Depends(get_article_repository),
+    quiz_repository:QuizAttemptRepository=Depends(get_quiz_repository)
+    ):
+    return AdaptiveQuizService(gemini,article_repository,quiz_repository)

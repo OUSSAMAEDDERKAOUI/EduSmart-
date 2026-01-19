@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, ForeignKey, DateTime, JSON
+from sqlalchemy import Column, Integer, ForeignKey, DateTime, JSON,Float
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 from database import Base
@@ -14,7 +14,8 @@ class QuizAttempt(Base):
     details = Column(JSON, nullable=True)
     
     submitted_at = Column(DateTime(timezone=True), server_default=func.now())
-
+    average_time = Column(Float, nullable=True)  
+    difficulty_level = Column(Float, nullable=True) 
     user_id = Column(Integer, ForeignKey("users.id"))
     article_id = Column(Integer, ForeignKey("articles.id"))
 

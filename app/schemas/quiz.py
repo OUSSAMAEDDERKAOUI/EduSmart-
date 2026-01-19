@@ -6,6 +6,8 @@ class QuizAttemptBase(BaseModel):
     score: int
     max_score: int = 10
     details: Optional[Dict[str, Any]] = None
+    difficulty_level:float = 0
+    average_time : float = 0
 
 class QuizAttemptCreate(QuizAttemptBase):
     user_id: int
