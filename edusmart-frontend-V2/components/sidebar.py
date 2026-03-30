@@ -15,10 +15,10 @@ def sidebar(role: str):
         menu,
         key="main_sidebar" 
     )
-
-
     st.divider()
     if st.button("🚪 Déconnexion"):
         logout()
         st.experimental_rerun()
     return page
+
+
